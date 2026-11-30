@@ -44,7 +44,7 @@ export default function Home() {
                 i === 0 ? (
                   <span key={part}>{part}</span>
                 ) : (
-                  <span key={part} className="text-muted">
+                  <span key={part} className="whitespace-nowrap text-muted">
                     <span className="text-faint"> · </span>
                     {part}
                   </span>
@@ -175,7 +175,7 @@ export default function Home() {
           <footer className="border-t border-line py-10 font-mono text-xs text-faint">
             <p>
               Built with Next.js &amp; Tailwind, deployed on Vercel. Prefer a shell?{" "}
-              <Link href="/terminal" className="text-accent underline-offset-4 hover:underline">
+              <Link href="/terminal" className="text-accent underline underline-offset-4 hover:opacity-80">
                 Open the terminal →
               </Link>
             </p>

@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {metrics.map((m, i) => (
             <div
               key={m.label}
-              className={`flex flex-col-reverse gap-1 border-line p-3 sm:p-4 ${i % 2 === 0 ? "border-r" : ""} ${
+              className={`flex flex-col-reverse justify-between gap-1 border-line p-3 sm:p-4 ${i % 2 === 0 ? "border-r" : ""} ${
                 i < 2 ? "border-b sm:border-b-0" : ""
               } ${i === 1 ? "sm:border-r" : ""} ${i === 2 ? "sm:border-r" : ""}`}
             >
