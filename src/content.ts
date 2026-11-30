@@ -38,7 +38,7 @@ export const site = {
 
 export const links = {
   github: "https://github.com/SamyakJain092006",
-  linkedin: "https://linkedin.com/in/samyak-jain",
+  linkedin: "https://www.linkedin.com/in/samyak-jain-041505377",
   email: "samyakjain092006@gmail.com",
 };
 

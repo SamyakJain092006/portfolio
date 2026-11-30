@@ -147,7 +147,8 @@ export default function Home() {
                 className="inline-flex items-center gap-2 rounded-md bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85"
               >
                 <MailIcon className="size-4" />
-                {links.email}
+                Email
+                <span className="sr-only">: {links.email}</span>
               </a>
               {resume && (
                 <a
@@ -157,7 +158,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-line-strong"
                 >
                   <FileIcon className="size-4" />
-                  Resume (PDF)
+                  Resume
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}

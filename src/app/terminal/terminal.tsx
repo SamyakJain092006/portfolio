@@ -128,7 +128,7 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
           </ul>
           <p className="text-faint">tags: {p.tags.join(", ")}</p>
           <p>
-            <A href={p.repo}>{p.repo.replace("https://", "")}</A>
+            <A href={p.repo}>GitHub</A>
             {p.findings && (
               <>
                 {"  "}
@@ -151,7 +151,7 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
     }
     case "resume":
       return resume ? (
-        <A href={site.resume}>{site.resume.slice(1)}</A>
+        <A href={site.resume}>Resume</A>
       ) : (
         <span className="text-muted">Resume coming soon. Meanwhile, try `contact`.</span>
       );
@@ -164,11 +164,11 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
           </li>
           <li>
             <span className="inline-block w-20 text-faint">github</span>
-            <A href={links.github}>{links.github.replace("https://", "")}</A>
+            <A href={links.github}>{links.github}</A>
           </li>
           <li>
             <span className="inline-block w-20 text-faint">linkedin</span>
-            <A href={links.linkedin}>{links.linkedin.replace("https://", "")}</A>
+            <A href={links.linkedin}>{links.linkedin}</A>
           </li>
         </ul>
       );
