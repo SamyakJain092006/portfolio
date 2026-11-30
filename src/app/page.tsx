@@ -44,8 +44,8 @@ export default function Home() {
                 i === 0 ? (
                   <span key={part}>{part}</span>
                 ) : (
-                  <span key={part} className="whitespace-nowrap text-muted">
-                    <span className="text-faint"> · </span>
+                  <span key={part} className="block text-muted sm:inline sm:whitespace-nowrap">
+                    <span className="hidden text-faint sm:inline"> · </span>
                     {part}
                   </span>
                 ),
