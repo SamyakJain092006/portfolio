@@ -31,7 +31,7 @@ export const site = {
   description:
     "Samyak Jain builds RL environments and the infrastructure that evaluates agents fairly (verifiers, sandboxed graders, agent benchmarks), and low-latency systems in C++/Rust.",
   /** Production URL, used for canonical links, sitemap and Open Graph. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://samyakjain.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://samyakjain-dev.vercel.app",
   /** Path under /public. The resume link only shows once this file exists. */
   resume: "/Samyak_Jain_Resume.pdf",
 };
