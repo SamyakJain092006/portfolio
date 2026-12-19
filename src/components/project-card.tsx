@@ -3,7 +3,7 @@ import { GitHubIcon } from "./icons";
 import { ExternalLink, Tag } from "./ui";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { title, summary, highlights, tags, repo, findings, status, metrics, featured } = project;
+  const { title, date, summary, highlights, tags, repo, links, findings, status, metrics, featured } = project;
 
   return (
     <article
@@ -19,6 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {status.label}
           </span>
         )}
+        {date && <span className="tabular font-mono text-xs text-faint">{date}</span>}
       </div>
 
       <h3 className={`mt-3 font-semibold tracking-tight text-fg ${featured ? "text-xl sm:text-2xl" : "text-lg"}`}>
@@ -62,12 +63,17 @@ export function ProjectCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-4 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
           {findings && (
             <ExternalLink href={findings} className="inline-flex items-center text-accent hover:underline">
               Findings
             </ExternalLink>
           )}
+          {links?.map((l) => (
+            <ExternalLink key={l.href} href={l.href} className="inline-flex items-center text-accent hover:underline">
+              {l.label}
+            </ExternalLink>
+          ))}
           <ExternalLink href={repo} className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
             <GitHubIcon className="size-3.5" />
             Code

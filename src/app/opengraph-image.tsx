@@ -6,7 +6,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const [primary, secondary] = site.tagline.split(" · ");
+  const [primary, ...rest] = site.tagline.split(" · ");
+  const secondary = rest.join(" · ");
   return new ImageResponse(
     (
       <div

@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: RL evaluation & systems engineer`, template: `%s · ${site.name}` },
+  title: { default: `${site.name}: payments & trading systems engineer`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     url: "/",
     siteName: site.name,
     title: site.name,
-    description: site.tagline,
+    description: site.description,
   },
-  twitter: { card: "summary_large_image", title: site.name, description: site.tagline },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description },
 };
 
 export const viewport: Viewport = {

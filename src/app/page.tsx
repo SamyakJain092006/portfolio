@@ -7,6 +7,7 @@ import {
   journey,
   links,
   nav,
+  profiles,
   projects,
   site,
   skills,
@@ -44,9 +45,9 @@ export default function Home() {
                 i === 0 ? (
                   <span key={part}>{part}</span>
                 ) : (
-                  <span key={part} className="block text-muted sm:inline sm:whitespace-nowrap">
+                  <span key={part} className="block text-muted sm:inline">
                     <span className="hidden text-faint sm:inline"> · </span>
-                    {part}
+                    <span className="sm:whitespace-nowrap">{part}</span>
                   </span>
                 ),
               )}
@@ -163,13 +164,18 @@ export default function Home() {
                 </a>
               )}
             </div>
-            <div className="mt-5 flex gap-6 font-mono text-sm">
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
               <ExternalLink href={links.github} className="inline-flex items-center text-muted hover:text-fg">
                 GitHub
               </ExternalLink>
               <ExternalLink href={links.linkedin} className="inline-flex items-center text-muted hover:text-fg">
                 LinkedIn
               </ExternalLink>
+              {profiles.map((l) => (
+                <ExternalLink key={l.href} href={l.href} className="inline-flex items-center text-muted hover:text-fg">
+                  {l.label}
+                </ExternalLink>
+              ))}
             </div>
           </Section>
 

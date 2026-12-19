@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { about, achievements, links, projects, site } from "@/content";
+import { about, achievements, links, profiles, projects, site } from "@/content";
 
 type Entry = { cmd: string; out: ReactNode };
 
@@ -114,6 +114,7 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
             # {p.title}
             {p.status && <span className="ml-2 text-amber-600 dark:text-amber-300">[{p.status.label}]</span>}
           </p>
+          {p.date && <p className="text-faint">date: {p.date}</p>}
           <p className="text-muted">{p.summary}</p>
           {p.status && <p className="text-faint">status: {p.status.note}</p>}
           {p.metrics && (
@@ -129,6 +130,12 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
           <p className="text-faint">tags: {p.tags.join(", ")}</p>
           <p>
             <A href={p.repo}>GitHub</A>
+            {p.links?.map((l) => (
+              <span key={l.href}>
+                {"  "}
+                <A href={l.href}>{l.label}</A>
+              </span>
+            ))}
             {p.findings && (
               <>
                 {"  "}
@@ -159,17 +166,23 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
       return (
         <ul>
           <li>
-            <span className="inline-block w-20 text-faint">email</span>
+            <span className="inline-block w-24 text-faint">email</span>
             <A href={`mailto:${links.email}`}>{links.email}</A>
           </li>
           <li>
-            <span className="inline-block w-20 text-faint">github</span>
+            <span className="inline-block w-24 text-faint">github</span>
             <A href={links.github}>{links.github}</A>
           </li>
           <li>
-            <span className="inline-block w-20 text-faint">linkedin</span>
+            <span className="inline-block w-24 text-faint">linkedin</span>
             <A href={links.linkedin}>{links.linkedin}</A>
           </li>
+          {profiles.map((l) => (
+            <li key={l.href}>
+              <span className="inline-block w-24 text-faint">{l.label.toLowerCase()}</span>
+              <A href={l.href}>{l.href}</A>
+            </li>
+          ))}
         </ul>
       );
     case "clear":
