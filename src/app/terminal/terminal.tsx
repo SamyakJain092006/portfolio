@@ -116,7 +116,7 @@ function run(input: string, resume: boolean): ReactNode | "clear" | "exit" {
           </p>
           {p.date && <p className="text-faint">date: {p.date}</p>}
           <p className="text-muted">{p.summary}</p>
-          {p.status && <p className="text-faint">status: {p.status.note}</p>}
+          {p.status?.note && <p className="text-faint">status: {p.status.note}</p>}
           {p.metrics && (
             <p className="text-accent">{p.metrics.map((m) => `${m.value} ${m.label}`).join("  |  ")}</p>
           )}

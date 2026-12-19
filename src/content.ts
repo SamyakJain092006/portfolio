@@ -20,7 +20,7 @@ export type Project = {
   /** Extra links (live demo, docs) shown next to the Code link. */
   links?: Link[];
   findings?: string;
-  status?: { label: string; note: string };
+  status?: { label: string; note?: string };
   metrics?: Metric[];
   featured?: boolean;
 };
@@ -33,7 +33,7 @@ export const site = {
   name: "Samyak Jain",
   tagline: "Payments & trading systems · low-latency C++/Rust · RL evaluation infrastructure",
   description:
-    "Samyak Jain: payments and trading systems in C++/Rust/Python. Ledger Lens, JudgyGuy, Kestrel.",
+    "Samyak Jain: payments and trading systems in C++, Rust and Python. Ledger Lens, JudgyGuy, Kestrel.",
   /** Production URL, used for canonical links, sitemap and Open Graph. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://samyakjain-dev.vercel.app",
   /** Path under /public. The resume link only shows once this file exists. */
@@ -43,7 +43,7 @@ export const site = {
 export const links = {
   github: "https://github.com/SamyakJain092006",
   linkedin: "https://www.linkedin.com/in/samyak-jain-041505377",
-  email: "samyakjain092006@gmail.com",
+  email: "sj25csb0a04@student.nitw.ac.in",
 };
 
 /** Competitive-programming profiles, shown in Contact and the terminal `contact` command. */
@@ -56,41 +56,36 @@ export const profiles: Link[] = [
 export const heroTags = [
   "C++20",
   "Rust",
+  "Java",
   "Python",
   "FastAPI",
   "scikit-learn",
   "SQL",
   "Tokio",
   "Docker",
-  "GoogleTest",
   "Linux/POSIX",
 ];
 
 export const about = [
-  "CS undergraduate at NIT Warangal (B.Tech CSE, 2025–2029), CGPA 9.25/10. ICPC Regionalist '25, AMS Ascent Finalist and Codeforces Specialist.",
+  "B.Tech in Computer Science and Engineering at NIT Warangal (2025–2029), CGPA 9.25/10. ICPC 2025 Regionalist, AMS Ascent Finalist (IIT Bombay) and Codeforces Specialist.",
   "I build payment and trading systems and evaluation infrastructure in C++, Rust and Python, with a focus on correctness (integer money, deterministic results, parity tests) and measured performance (latency percentiles, throughput, memory).",
 ];
 
 export const projects: Project[] = [
   {
     slug: "ledger-lens",
-    title: "Ledger Lens: Payment Reconciliation & Fraud Engine",
+    title: "Ledger Lens: Reconciliation & Fraud Engine",
     date: "Dec 2026",
-    summary:
-      "Reconciles merchant, card-network and bank payment records, and scores every payment for fraud in real time.",
+    summary: "Reconciles merchant, card-network and bank payment records; scores fraud.",
     highlights: [
-      "Reconciliation: matches the three records by transaction id, with a fuzzy fallback (card, merchant, amount, 120 s window) for missing or corrupted ids; labels each break with one of 7 reason codes and its amount at risk. Precision and recall 1.000 on every break type, even with 25% of ids corrupted (synthetic data).",
-      "Speed: the C++ engine (via pybind11) reconciles 1M transactions in 1.15 s vs 5.84 s in pandas (5.1× faster; 24.6× at 10K) with 36% less memory (844 vs 1,326 MiB).",
-      "Correctness: money is stored as integer minor units (no floats), so the C++ engine is bit-identical to the pandas reference engine; parity-tested.",
-      "Fraud detection: streaming C++ rules (velocity, impossible travel, amount spike, new merchant category, odd hours) at 0.65 µs median, 1.85 µs p99, 1.38M transactions/s; stacked with Isolation Forest + gradient boosting: PR-AUC 0.943, precision 0.921, recall 0.801 at 1.12% fraud (rules alone: 0.622).",
-      "Service: FastAPI scoring API at 21.8 ms median, 41.1 ms p99; live dashboard; Docker, CI; 37 GoogleTest + 104 pytest tests.",
+      "Reconciliation: matches the three records by id, with a fuzzy fallback (card, merchant, amount, time); labels each break with one of 7 reason codes and its amount at risk. Precision/recall 1.000 on all break types.",
+      "Speed: C++ engine (pybind11) reconciles 1M transactions in 1.15 s vs 5.84 s in pandas (5.1×; 24.6× at 10K) with 36% less memory; integer money (paise, no floats) keeps it bit-identical to the pandas reference.",
+      "Fraud detection: streaming C++ rules (velocity, impossible travel, amount spike) at 0.65 µs median, 1.85 µs p99, 1.38M txn/s, stacked with gradient boosting: PR-AUC 0.943, precision 0.921, recall 0.801.",
+      "Service: FastAPI scoring API at 21.8 ms median, 41.1 ms p99, live dashboard, Docker, CI; 141 unit tests.",
     ],
-    tags: ["C++20", "Python", "FastAPI", "scikit-learn", "SQL", "pybind11"],
+    tags: ["C++20", "Python", "FastAPI", "scikit-learn", "SQL"],
     repo: "https://github.com/SamyakJain092006/Ledger-Lens",
-    links: [
-      { label: "Live demo", href: "https://ledger-lens-ashy.vercel.app/dashboard" },
-      { label: "API docs", href: "https://ledger-lens-ashy.vercel.app/docs" },
-    ],
+    links: [{ label: "Deploy", href: "https://ledger-lens-ashy.vercel.app/dashboard" }],
     featured: true,
   },
   {
@@ -99,9 +94,9 @@ export const projects: Project[] = [
     date: "Jul 2026",
     summary: "A Codeforces-style judge: submit C++ code, get a verdict with time and memory used.",
     highlights: [
-      "Architecture: Axum REST API returns a job id instantly; a Tokio worker queue compiles with g++ -static and runs each test case; Firebase sign-in and an admin panel for problems.",
-      "Sandbox: untrusted code runs as nobody in a chroot jail with setrlimit caps on memory, CPU, file size and core dumps; a timeout kills the whole process group; output capped at 64 KiB; at most 5 concurrent runs.",
-      "Results: 7 verdicts (AC, WA, CE, TLE, MLE, RE, IE) with time and peak memory; SQLite in WAL mode; 99% correct verdicts on memory-limit and crash cases in a stress test of 500 submissions per failure mode.",
+      "Architecture: Axum REST API returns a job id instantly; a Tokio worker queue compiles and judges it.",
+      "Sandbox: untrusted code runs as nobody in a chroot jail with setrlimit caps on memory, CPU and file size, a 64 KiB output cap and at most 5 concurrent runs.",
+      "Results: 7 verdicts (AC, WA, CE, TLE, MLE, RE, IE) with time and peak memory; SQLite in WAL mode; 99% correct verdicts in a 500-run stress test per mode.",
     ],
     tags: ["Rust", "Tokio", "Axum", "SQLite", "POSIX"],
     repo: "https://github.com/SamyakJain092006/JudgyGuy",
@@ -110,13 +105,10 @@ export const projects: Project[] = [
     slug: "kestrel",
     title: "Kestrel: HFT Research Stack",
     summary: "Replay Nasdaq market data, rebuild the order book, and test market-making strategies.",
-    status: {
-      label: "In progress",
-      note: "Next: ITCH 5.0 decoder, then the new L3 order book.",
-    },
+    status: { label: "In progress" },
     highlights: [
-      "Goal: rebuild the order book from Nasdaq TotalView-ITCH 5.0 data and backtest market making on a simulated exchange with latency and queue-position models.",
-      "Done so far: design records for a 32-byte cache-friendly event record and deterministic replay (simulated clock, seeded RNG); a tested price-time-priority order book; ASan/UBSan builds; reproducible benchmark scripts.",
+      "Goal: rebuild the order book from Nasdaq ITCH 5.0 data and backtest market making on a simulated exchange with latency and queue-position models.",
+      "Done: design records for a 32-byte cache-friendly event record and deterministic replay (simulated clock, seeded RNG); a tested price-time-priority order book, ASan/UBSan builds and reproducible benchmark scripts.",
     ],
     tags: ["C++20", "CMake", "GoogleTest"],
     repo: "https://github.com/SamyakJain092006/kestrel",
@@ -148,11 +140,11 @@ export const projects: Project[] = [
 export const achievements: { title: string; detail?: string }[] = [
   {
     title: "ICPC 2025 Amritapuri Regionalist",
-    detail: "Qualified for the onsite regional contest; placed 170th of 350+ teams",
+    detail: "Qualified for the onsite regional; placed 170th of 350+ teams",
   },
   {
-    title: "AMS Ascent Finalist (sponsored by Jane Street)",
-    detail: "Ranked 14th of 100 in Round 2 of a C++ low-latency optimization contest",
+    title: "AMS Ascent Finalist, IIT Bombay",
+    detail: "Jane Street-sponsored C++ contest; 14th of 100 in Round 2",
   },
   {
     title: "1st Place, ML Track, Noobathon",
@@ -160,7 +152,7 @@ export const achievements: { title: string; detail?: string }[] = [
   },
   {
     title: "Competitive Programming",
-    detail: "1,080+ LeetCode problems (690+ Medium/Hard); LeetCode contest rating 1,820, top 7.67%",
+    detail: "1,080+ LeetCode problems (690+ Medium/Hard); rating 1,820, top 7.67%",
   },
   { title: "Codeforces Specialist", detail: "Max rating 1442; 510+ problems solved" },
 ];
@@ -170,34 +162,51 @@ export const journey: TimelineItem[] = [
     role: "Executive Member",
     org: "CSES NIT Warangal",
     period: "Aug 2026 – Present",
-    note: "Built the RL Hackathon's evaluation engine.",
+    note: "Built the RL Hackathon evaluator.",
   },
   {
     role: "Executive Member",
-    org: "Software Development Club",
+    org: "Software Development Club, NIT Warangal",
     period: "Jan 2026 – Present",
   },
   {
-    role: "B.Tech CSE",
-    org: "NIT Warangal",
+    role: "B.Tech in Computer Science and Engineering",
+    org: "National Institute of Technology, Warangal",
     period: "2025 – 2029",
     note: "CGPA 9.25/10",
+  },
+  {
+    role: "Class XII, CBSE",
+    org: "Explore International School",
+    period: "2025",
+    note: "91.42%",
+  },
+  {
+    role: "Class X, ICSE",
+    org: "St. Helen's School",
+    period: "2023",
+    note: "98.6%",
   },
 ];
 
 export const skills: SkillGroup[] = [
-  { group: "Languages", items: ["C++ (17/20)", "Rust", "Python", "SQL", "JavaScript"] },
+  { group: "Languages", items: ["C++", "Java", "Rust", "Python", "SQL", "JavaScript"] },
   {
     group: "Payments & Fintech",
     items: ["Reconciliation", "Settlement", "Fraud Detection", "Rule Engines", "Integer Money Arithmetic"],
   },
   {
     group: "Backend & Data",
-    items: ["FastAPI", "Axum", "Tokio", "REST APIs", "PostgreSQL", "SQLite", "pandas", "scikit-learn"],
+    items: ["FastAPI", "Axum", "Tokio", "REST APIs", "pandas", "scikit-learn"],
   },
+  { group: "Databases", items: ["PostgreSQL", "SQLite"] },
   {
     group: "Systems",
     items: ["Linux", "POSIX", "Sandboxing", "Concurrency", "pybind11", "Cache Locality", "Profiling", "Benchmarking"],
+  },
+  {
+    group: "CS Fundamentals",
+    items: ["Data Structures and Algorithms", "OOP", "Computer Architecture"],
   },
   {
     group: "RL & Evaluation",

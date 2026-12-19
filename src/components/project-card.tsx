@@ -28,7 +28,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </ExternalLink>
       </h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{summary}</p>
-      {status && <p className="mt-2 font-mono text-xs text-faint">status: {status.note}</p>}
+      {status?.note && <p className="mt-2 font-mono text-xs text-faint">status: {status.note}</p>}
 
       {metrics && (
         <dl className="mt-5 grid grid-cols-2 overflow-hidden rounded-lg border border-line sm:grid-cols-4">
@@ -76,7 +76,7 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
           <ExternalLink href={repo} className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
             <GitHubIcon className="size-3.5" />
-            Code
+            GitHub
           </ExternalLink>
         </div>
       </div>
